@@ -1,0 +1,12 @@
+# Personal data - never publish these, they contain YOUR gaming history
+vital_sessions.json
+per_game_limits.json
+custom_games.txt
+vital-backup.json
+vital-*.csv
+
+# Build output
+dist/
+build/
+__pycache__/
+*.spec.bak

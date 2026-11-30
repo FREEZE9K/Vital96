@@ -1,0 +1,4 @@
+psutil>=5.9.0,<8.0
+# Optional system-tray icon (VITAL works fine without these):
+pystray>=0.19
+Pillow>=10

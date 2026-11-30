@@ -1,0 +1,14 @@
+{
+ "break_minutes": 60,
+ "break_length_minutes": 5,
+ "water_minutes": 10,
+ "stretch_minutes": 50,
+ "eye_minutes": 10,
+ "daily_goal_minutes": 180,
+ "late_hour": 1,
+ "notify": 1,
+ "afk_minutes": 5,
+ "quiet_start": -1,
+ "quiet_end": -1,
+ "focus_mode": 0
+}

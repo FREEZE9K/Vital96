@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09090c">
+  <meta name="description" content="VITAL Gaming Health Assistant — stay aware, play better.">
+  <title>VITAL — Gaming Health Assistant</title>
+  <link rel="stylesheet" href="style.css?v=6">
+</head>
+<body>
+<!-- icon set (simple line icons) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M5 20V11M12 20V4M19 20v-6M2 20h20"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-coffee" viewBox="0 0 24 24"><path d="M4 8h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8zM17 10h2a2 2 0 0 1 0 4h-2M7 2v3M11 2v3"/></symbol>
+  <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></symbol>
+  <symbol id="i-stretch" viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="2"/><path d="M5 9l7-2 7 2M12 7v7M12 14l-3 7M12 14l3 7"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="currentColor"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1.5" fill="currentColor"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4z"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></symbol>
+  <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 2s5 4 5 9a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-8z"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2l3 7 7 .6-5.3 4.7 1.7 7.2L12 17.8 5.6 21.5l1.7-7.2L2 9.6 9 9z"/></symbol>
+  <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10 21a2 2 0 0 0 4 0"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><path d="M4 5h16v16H4zM4 10h16M8 3v4M16 3v4"/></symbol>
+</defs></svg>
+
+<div class="shell">
+  <aside class="sidebar">
+    <a class="brand" href="#dashboard"><span class="brand-mark">V</span><span>V I T A L</span></a>
+    <nav>
+      <button class="nav active" data-page="dashboard"><svg class="ic"><use href="#i-grid"/></svg><span>Dashboard</span></button>
+      <button class="nav" data-page="games"><svg class="ic"><use href="#i-play"/></svg><span>Games Played</span></button>
+      <button class="nav" data-page="hub"><svg class="ic"><use href="#i-target"/></svg><span>Tactical Hub</span></button>
+      <button class="nav" data-page="stats"><svg class="ic"><use href="#i-chart"/></svg><span>Stats</span></button>
+      <button class="nav" data-page="history"><svg class="ic"><use href="#i-list"/></svg><span>Log History</span></button>
+      <button class="nav" data-page="settings"><svg class="ic"><use href="#i-sliders"/></svg><span>Settings</span></button>
+    </nav>
+    <div class="sidebar-bottom"><span>This browser</span><small>STAY AWARE. PLAY BETTER.</small><small class="ver">v6</small></div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div id="game-state">Detector connecting...</div>
+      <div class="clock" id="clock">--:--:--</div>
+    </header>
+
+    <!-- ================= DASHBOARD ================= -->
+    <section class="page active" id="page-dashboard">
+      <div class="hero-grid">
+        <article class="panel companion">
+          <div class="panel-heading"><span>MODE</span><b id="mode-badge" class="pill green">READY</b></div>
+          <div class="companion-stage">
+            <div class="mascot" id="mascot"><span>🐻‍❄️</span><span class="chip" id="mood-chip"></span></div>
+            <div class="stage-text">
+              <h2 id="companion-title">YOUR COMPANION</h2>
+              <p id="companion-message">Ready when you are.<br>Play smart. Take breaks.</p>
+              <div class="xp-line"><span id="companion-xp">Level 1 · 0 XP</span><span class="xp-title" id="companion-unlock">Bear Cub</span></div>
+              <div class="bar xp-bar"><i id="xp-bar"></i></div>
+              <div class="big-time" id="session-time">0:00</div>
+              <div class="big-sub" id="session-sub">SESSION TIME</div>
+            </div>
+          </div>
+          <div class="session-controls">
+            <button class="btn primary" id="start-btn"><svg class="ic"><use href="#i-play"/></svg>Start gaming session</button>
+            <button class="btn" id="stop-btn" disabled><svg class="ic"><use href="#i-stop"/></svg>End session</button>
+            <span class="hint" id="detector-hint">Game auto-detection: connecting to Windows helper…</span>
+          </div>
+        </article>
+
+        <article class="panel quick">
+          <div class="panel-heading"><span>QUICK ACTIONS</span></div>
+          <button class="btn primary wide" id="stretch-btn"><svg class="ic"><use href="#i-stretch"/></svg>Quick stretches</button>
+          <div class="button-row">
+            <button class="btn" data-water="250">+250 ml</button>
+            <button class="btn" data-water="500">+500 ml</button>
+          </div>
+          <div class="custom-water"><input id="custom-ml" type="number" min="1" max="5000" placeholder="Custom amount"><span>ml</span></div>
+          <button class="btn wide" id="log-water-btn"><svg class="ic"><use href="#i-drop"/></svg>Log water</button>
+          <button class="btn wide subtle" id="break-btn">Take a 5-minute break</button>
+        </article>
+      </div>
+
+      <article class="panel rings-panel">
+        <div class="panel-heading"><span>NEXT REMINDERS</span><span class="muted" id="rings-note">starts with your session</span></div>
+        <div class="rings">
+          <div class="ring-item idle" data-ring="eye">
+            <div class="ring-wrap"><svg class="ring" viewBox="0 0 80 80"><circle class="ring-bg" cx="40" cy="40" r="34"/><circle class="ring-fg" cx="40" cy="40" r="34" transform="rotate(-90 40 40)"/></svg><strong id="eye-countdown">20:00</strong></div>
+            <div class="ring-label"><svg class="ic"><use href="#i-eye"/></svg>Eye rest</div>
+            <button class="btn sm snooze-btn" data-snooze="eye">Snooze 10m</button>
+          </div>
+          <div class="ring-item idle" data-ring="water">
+            <div class="ring-wrap"><svg class="ring" viewBox="0 0 80 80"><circle class="ring-bg" cx="40" cy="40" r="34"/><circle class="ring-fg" cx="40" cy="40" r="34" transform="rotate(-90 40 40)"/></svg><strong id="water-countdown">45:00</strong></div>
+            <div class="ring-label"><svg class="ic"><use href="#i-drop"/></svg>Water</div>
+            <button class="btn sm snooze-btn" data-snooze="water">Snooze 10m</button>
+          </div>
+          <div class="ring-item idle" data-ring="stretch">
+            <div class="ring-wrap"><svg class="ring" viewBox="0 0 80 80"><circle class="ring-bg" cx="40" cy="40" r="34"/><circle class="ring-fg" cx="40" cy="40" r="34" transform="rotate(-90 40 40)"/></svg><strong id="stretch-countdown">50:00</strong></div>
+            <div class="ring-label"><svg class="ic"><use href="#i-stretch"/></svg>Stretch</div>
+            <button class="btn sm snooze-btn" data-snooze="stretch">Snooze 10m</button>
+          </div>
+          <div class="ring-item idle" data-ring="break">
+            <div class="ring-wrap"><svg class="ring" viewBox="0 0 80 80"><circle class="ring-bg" cx="40" cy="40" r="34"/><circle class="ring-fg" cx="40" cy="40" r="34" transform="rotate(-90 40 40)"/></svg><strong id="break-countdown">1:00:00</strong></div>
+            <div class="ring-label"><svg class="ic"><use href="#i-coffee"/></svg>Break</div>
+            <button class="btn sm snooze-btn" data-snooze="break">Snooze 10m</button>
+          </div>
+        </div>
+      </article>
+
+      <div class="status-grid">
+        <article class="panel status-card"><small>PLAY TIME TODAY</small><div class="status-inner teal" id="play-card"><strong id="play-big">0m</strong><span id="play-sub">No daily limit set</span><div class="bar"><i id="play-bar"></i></div><b id="play-label">SET A LIMIT IN SETTINGS</b></div></article>
+        <article class="panel status-card"><small>HYDRATION</small><div class="status-inner red" id="hyd-card"><strong id="hydration-pct">0%</strong><span id="hydration-amount">0 / 2,000 ml</span><div class="bar"><i id="hyd-bar"></i></div><b id="hydration-label">KEEP HYDRATING</b></div></article>
+        <article class="panel status-card"><small>ENERGY STORE</small><div class="status-inner teal" id="energy-card"><strong id="energy-big">100%</strong><span>RECOVERS AFTER A BREAK</span><div class="bar"><i id="energy-bar"></i></div><b id="energy-label">TAKE REGULAR PAUSES</b></div></article>
+        <article class="panel status-card"><small>MOBILITY</small><div class="status-inner teal" id="mob-card"><strong id="mobility-pct">0%</strong><span>STRETCH LOGS</span><div class="bar"><i id="mob-bar"></i></div><b id="mobility-label">MOVE A LITTLE</b></div></article>
+      </div>
+
+      <article class="panel insights">
+        <div class="panel-heading"><span>SESSION INSIGHTS</span><span class="muted">TODAY</span></div>
+        <div class="insight-row"><span><svg class="ic"><use href="#i-clock"/></svg>Active time today</span><b id="today-time">0m</b></div>
+        <div class="insight-row"><span><svg class="ic"><use href="#i-coffee"/></svg>Breaks taken</span><b id="breaks">0</b></div>
+        <div class="insight-row"><span><svg class="ic"><use href="#i-stretch"/></svg>Stretch sessions</span><b id="stretches">0</b></div>
+        <div class="insight-row"><span><svg class="ic"><use href="#i-eye"/></svg>Eye rests logged</span><b id="eyes">0</b></div>
+      </article>
+    </section>
+
+    <!-- ================= GAMES PLAYED ================= -->
+    <section class="page" id="page-games">
+      <h1>GAMES PLAYED</h1><p class="page-subtitle">Every game VITAL has detected — and exactly how long you played each one. Updates live while you play.</p>
+      <div class="stats-summary" id="games-summary"></div>
+      <article class="panel chart-panel"><div class="panel-heading"><span>ALL GAMES</span><span class="muted" id="games-note">sorted by total time</span></div><div id="games-list"><div class="empty">No games detected yet — start a game and it will appear here.</div></div></article>
+    </section>
+
+    <!-- ================= TACTICAL HUB ================= -->
+    <section class="page" id="page-hub">
+      <h1>TACTICAL HUB</h1><p class="page-subtitle">Small wellness actions for your next pause.</p>
+      <div class="action-list">
+        <div class="panel action-item"><div><h3>Hydration</h3><p>Log a drink of water.</p></div><button class="btn primary" data-water="250">Log 250 ml</button></div>
+        <div class="panel action-item"><div><h3>Mobility</h3><p>Stand up and move comfortably.</p></div><button class="btn primary" id="hub-stretch">Log stretch</button></div>
+        <div class="panel action-item"><div><h3>Eye reset</h3><p>Look away from the screen into the distance.</p></div><button class="btn primary" id="eye-btn">Log eye rest</button></div>
+        <div class="panel action-item"><div><h3>Break</h3><p>Take a short pause away from the game.</p></div><button class="btn primary" id="hub-break">Start break</button></div>
+        <div class="panel action-item"><div><h3>Guided stretch routine (60s)</h3><p>Four guided steps, 15 seconds each: neck, shoulders, arms, reach up.</p></div><button class="btn primary" id="guided-stretch">Start stretch routine</button></div>
+        <div class="panel action-item"><div><h3>Guided eye routine (20s)</h3><p>The 20-20-20 rule: look at something far away for 20 seconds.</p></div><button class="btn primary" id="guided-eye">Start eye routine</button></div>
+      </div>
+    </section>
+
+    <!-- ================= STATS ================= -->
+    <section class="page" id="page-stats">
+      <h1>GAMING TIME</h1><p class="page-subtitle">How long you played — by week and by month.</p>
+      <div class="stats-controls">
+        <div class="seg"><button class="btn active" id="stats-week">Week</button><button class="btn" id="stats-month">Month</button></div>
+        <div class="stats-nav"><button class="btn" id="stats-prev" aria-label="Previous period">◀</button><strong id="stats-label"></strong><button class="btn" id="stats-next" aria-label="Next period">▶</button></div>
+      </div>
+      <div class="stats-summary" id="stats-summary"></div>
+      <article class="panel chart-panel"><div class="panel-heading"><span id="chart-title">PLAYTIME PER DAY</span><span class="muted">hours</span></div><div class="chart-body" id="stats-chart"></div></article>
+      <div class="two-col">
+        <article class="panel chart-panel"><div class="panel-heading"><span>BY GAME</span></div><div class="chart-body" id="stats-games"></div></article>
+        <article class="panel chart-panel"><div class="panel-heading"><span>WHEN YOU PLAY</span><span class="muted">hours of the day</span></div><div class="chart-body" id="stats-hours"></div></article>
+      </div>
+      <article class="panel chart-panel" id="panel-cal"><div class="panel-heading"><span>CALENDAR</span><span class="muted">darker = more play · red outline = over your limit</span></div><div id="stats-cal"></div></article>
+      <article class="panel chart-panel"><div class="panel-heading"><span>DAY BY DAY</span></div><div class="daylist" id="stats-days"></div></article>
+      <article class="panel chart-panel"><div class="panel-heading"><span>WEEKLY REPORT</span><button class="btn sm" id="copy-report">Copy report</button></div><div class="weekly-report" id="weekly-report">No data yet.</div></article>
+      <article class="panel chart-panel"><div class="panel-heading"><span>STREAKS</span><span class="muted">consecutive days</span></div><div class="streaks" id="stats-streaks"></div></article>
+      <article class="panel chart-panel"><div class="panel-heading"><span>BADGES</span></div><div class="badges" id="stats-badges"></div></article>
+    </section>
+
+    <!-- ================= HISTORY ================= -->
+    <section class="page" id="page-history">
+      <h1>LOG HISTORY</h1><p class="page-subtitle">Your sessions and wellness actions. Fix a wrong session with Edit, or remove it with Delete.</p>
+      <div class="history-tools">
+        <button class="btn" id="export-sessions"><svg class="ic"><use href="#i-download"/></svg>Export sessions (CSV)</button>
+        <button class="btn" id="export-logs"><svg class="ic"><use href="#i-download"/></svg>Export wellness logs (CSV)</button>
+      </div>
+      <div class="panel sessions" id="session-table"></div>
+      <div class="panel history" id="history-list">No activity yet.</div>
+    </section>
+
+    <!-- ================= SETTINGS ================= -->
+    <section class="page" id="page-settings">
+      <h1>SETTINGS</h1><p class="page-subtitle">Pick a time from each list, or choose “Custom…” to type your own. Changes save automatically.</p>
+      <form class="panel settings-form" id="settings-form" onsubmit="return false">
+        <h3>REMINDERS</h3>
+        <label>Eye rest every<span class="choice" data-key="eye_minutes" data-presets="10,15,20,30,45,60"></span></label>
+        <label>Water every<span class="choice" data-key="water_minutes" data-presets="10,15,20,30,45,60"></span></label>
+        <label>Stretch every<span class="choice" data-key="stretch_minutes" data-presets="10,15,20,30,45,50,60,90"></span></label>
+        <label>Break every<span class="choice" data-key="break_minutes" data-presets="20,30,45,60,90,120"></span></label>
+        <label>Break length<span class="choice" data-key="break_length_minutes" data-presets="5,10,15,20,30"></span></label>
+        <h3>LIMITS &amp; GOALS</h3>
+        <label>Daily play limit<span class="choice" data-key="daily_goal_minutes" data-presets="0,60,120,180,240,300,360"></span></label>
+        <label>Late-night warning<span class="choice" data-key="late_hour" data-options="-1:Off,23:After 11 pm,0:After midnight,1:After 1 am,2:After 2 am"></span></label>
+        <label>Daily water goal<span class="choice" data-key="daily_water_goal" data-presets="1500,2000,2500,3000"></span></label>
+        <h3>SESSION &amp; QUIET TIME</h3>
+        <label>Pause tracking when AFK for<span class="choice" data-key="afk_minutes" data-presets="3,5,10,15,30"></span></label>
+        <label>Quiet hours start<span class="choice" data-key="quiet_start" data-options="-1:Off,20:8 pm,21:9 pm,22:10 pm,23:11 pm,0:Midnight,1:1 am,2:2 am"></span></label>
+        <label>Quiet hours end<span class="choice" data-key="quiet_end" data-options="-1:Off,23:11 pm,0:Midnight,1:1 am,2:2 am,5:5 am,6:6 am,7:7 am,8:8 am"></span></label>
+        <label>Focus mode (only break, late-night &amp; limit reminders)<span class="choice" data-key="focus_mode" data-options="0:Off,1:On"></span></label>
+        <h3>NOTIFICATIONS</h3>
+        <label>Windows pop-up reminders<span class="choice" data-key="notify" data-options="1:On,0:Off"></span></label>
+        <label>Check that pop-ups work<button class="btn" type="button" id="test-notify"><svg class="ic"><use href="#i-bell"/></svg>Send test</button></label>
+        <label>Auto-start with Windows<span class="autostart-wrap"><span class="muted" id="autostart-status">unknown</span><button class="btn" type="button" id="autostart-btn">Toggle auto-start</button></span></label>
+        <h3>APPEARANCE</h3>
+        <label>Theme<select id="ui-theme"><option value="dark">Dark</option><option value="light">Light</option></select></label>
+        <label>Accent color<select id="ui-accent"><option value="red">Red</option><option value="teal">Teal</option><option value="purple">Purple</option><option value="blue">Blue</option></select></label>
+      </form>
+      <div class="panel settings-extra">
+        <h3>MY GAMES</h3>
+        <p class="muted">Add a game the helper should track. Pick it from the apps running right now, or type its .exe name.</p>
+        <div class="form-row"><select id="proc-select"><option value="">— running apps —</option></select><button class="btn" type="button" id="refresh-processes">Refresh running apps</button></div>
+        <div class="form-row"><input id="game-exe" type="text" placeholder="game.exe"><input id="game-name" type="text" placeholder="Display name"><button class="btn primary" type="button" id="add-game-btn">Add game</button></div>
+        <div class="games-list" id="games-list">Loading games…</div>
+      </div>
+      <div class="panel settings-extra">
+        <h3>PER-GAME DAILY LIMITS</h3>
+        <p class="muted">Warn once a day when one game passes its own limit. Set minutes to 0 to remove a limit.</p>
+        <div class="form-row"><input id="limit-game" type="text" placeholder="Game name (e.g. VALORANT)"><input id="limit-minutes" type="number" min="0" max="1440" placeholder="Minutes"><button class="btn primary" type="button" id="set-limit-btn">Set limit</button></div>
+        <div class="games-list" id="game-limits-list">No per-game limits set.</div>
+      </div>
+      <div class="panel settings-extra">
+        <h3>BACKUP &amp; RESTORE</h3>
+        <p class="muted">Download one file with your sessions, settings, custom games, per-game limits and this browser's logs — or restore from one.</p>
+        <div class="form-row"><button class="btn" type="button" id="backup-btn"><svg class="ic"><use href="#i-download"/></svg>Download full backup</button><label class="btn restore-label">Restore from file<input id="restore-file" type="file" accept=".json,application/json" hidden></label></div>
+      </div>
+      <p class="privacy-note">VITAL stores your settings and activity in this browser (local storage) and your game sessions in <code>vital_sessions.json</code> next to the helper. Nothing is uploaded to a server. Data is not synchronized between devices.</p>
+    </section>
+    <footer class="footer">VITAL is a wellness companion, not a medical device. Take breaks that feel comfortable for you.</footer>
+  </main>
+</div>
+<div class="overlay" id="break-overlay" hidden>
+  <div class="overlay-card">
+    <small>TIME FOR A BREAK</small>
+    <div class="overlay-big" id="break-countdown-big">5:00</div>
+    <p id="break-tip">Step away from the screen. Breathe, stretch, look far away.</p>
+    <button class="btn primary" id="end-break-btn">End break early</button>
+  </div>
+</div>
+<div class="overlay" id="routine-overlay" hidden>
+  <div class="overlay-card">
+    <small id="routine-title">GUIDED ROUTINE</small>
+    <div class="overlay-step" id="routine-step">Get ready…</div>
+    <div class="overlay-big" id="routine-countdown">0:20</div>
+    <div class="bar routine-bar"><i id="routine-progress"></i></div>
+    <button class="btn" id="routine-cancel">Cancel</button>
+  </div>
+</div>
+<div class="overlay" id="recap-overlay" hidden>
+  <div class="overlay-card">
+    <small>SESSION RECAP</small>
+    <p id="recap-text">Session finished.</p>
+    <p class="muted">How did that session feel?</p>
+    <div class="mood-row">
+      <button class="btn" data-mood="Great">Great</button>
+      <button class="btn" data-mood="OK">OK</button>
+      <button class="btn" data-mood="Tired">Tired</button>
+      <button class="btn" data-mood="Tilted">Tilted</button>
+    </div>
+    <button class="btn primary" id="recap-close">Close</button>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="script.js?v=6"></script>
+</body>
+</html>
